@@ -52,6 +52,9 @@ String sentId = GroupChat.replyMessage(groupOpenId, RT.message(messageId), conte
 | --- | --- |
 | `append(String)` | 拼接文本并返回新的 `Markdown`，保留原有的键盘与图片校验标记 |
 | `append(Markdown)` | 拼接另一段 `Markdown` 文本；如果被追加的对象自带键盘，会抛出 `UnsupportedOperationException` |
+| `setC2CHideAvatarAndCenter(true)` | 仅私聊，隐藏头像并居中展示 Markdown |
+| `setPromptKeyboard(buttons...)` | 仅私聊，设置[旧版气泡按钮](%E6%8C%89%E9%92%AE%E9%94%AE%E7%9B%98.md#私聊气泡按钮) |
+| `setSuggestPrompt(texts...)` | 仅私聊，设置 1～3 条[自动建议](../QQ%E6%B6%88%E6%81%AF/%E7%A7%81%E8%81%8A%E6%B6%88%E6%81%AF.md#自动建议) |
 | `setKeyboard(Keyboard)` | 给当前对象设置按钮键盘，返回当前对象本身（方便链式调用） |
 | `withText` / `withForceVerifyImageResource` / `withKeyboard` | 复制当前对象并修改对应字段，返回新对象 |
 | `getText` / `getForceVerifyImageResource` / `getKeyboard` | 读取对应字段 |

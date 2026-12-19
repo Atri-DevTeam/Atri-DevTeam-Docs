@@ -1,6 +1,6 @@
 # Provider
 
-[文档目录](../%E4%BB%8B%E7%BB%8D.md) · 包 `top.yzljc.atricore` · [源码](https://github.com/Atri-DevTeam/AtriBot/blob/886525772fa6b1369308a89c3c12d6d865312fbf/atri-core/src/main/java/top/yzljc/atricore/AtriProvider.java)
+[文档目录](../%E4%BB%8B%E7%BB%8D.md) · 包 `top.yzljc.atricore` · [源码](https://github.com/Atri-DevTeam/AtriBot/blob/66bf02cb0e67c92af7ce3c337711dd2e0c855efc/atri-core/src/main/java/top/yzljc/atricore/AtriProvider.java)
 
 `AtriProvider` 是整个框架的启动入口和服务总管。你的项目继承它，用它启动平台、拿内置服务，并按需重写扩展点来接入自己的账号权限和日志系统。
 
@@ -111,6 +111,7 @@ public final class ServiceProvider extends AtriProvider {
 | `hasPermission(userId, permission)` | `boolean` | `false` | 是否拥有指定权限节点 |
 | `isBlocked(userId)` | `boolean` | `false` | 是否被封禁 |
 | `isIgnored(userId)` | `boolean` | `false` | 是否被忽略 |
+| `shouldIgnore(groupId, userId)` | `boolean` | 检查群黑名单和用户封禁、忽略状态 | 私聊的 `groupId` 传 `null` |
 | `isGroupBlacklisted(groupId)` | `boolean` | `false` | 群是否在黑名单中 |
 | `getRole(userId)` | `UnifiedRole` | `USER` | 查询机器人账号角色 |
 | `allowProactiveMsg(groupId)` | `boolean` | `false` | 该 QQ 群是否允许主动消息 |
@@ -120,7 +121,7 @@ public final class ServiceProvider extends AtriProvider {
 
 ### LogRecorder（日志、统计与链路追踪）
 
-用于接收框架发出的请求、事件、发送记录、告警和指令耗时报告。默认全部空实现，详见 [LogRecorder 源码](https://github.com/Atri-DevTeam/AtriBot/blob/886525772fa6b1369308a89c3c12d6d865312fbf/atri-core/src/main/java/top/yzljc/atricore/core/LogRecorder.java)。
+用于接收框架发出的请求、事件、发送记录、告警和指令耗时报告。默认全部空实现，详见 [LogRecorder 源码](https://github.com/Atri-DevTeam/AtriBot/blob/66bf02cb0e67c92af7ce3c337711dd2e0c855efc/atri-core/src/main/java/top/yzljc/atricore/core/LogRecorder.java)。
 
 | 方法 | 用途 |
 | --- | --- |
@@ -152,5 +153,7 @@ public final class ServiceProvider extends AtriProvider {
 | --- | --- | --- | --- |
 | `commandResource()` | `String` | `atribot.yml` | 指令声明文件在 classpath 中的路径 |
 | `unknownCommandMessage()` | `String` | `未知指令` | 未知指令时的默认回复 |
+| `unknownCommandMessage(platform)` | `Object` | `unknownCommandMessage()` | 读取指定场景的未知指令回复 |
+| `setUnknownCommandMessage(platform, content)` | `void` | — | [按场景设置未知指令回复](%E6%8C%87%E4%BB%A4.md#3-执行器参数与返回值)，传 `null` 恢复默认值 |
 | `disabledReason(commandName, groupId)` | `Optional<String>` | `Optional.empty()` | 返回非空时，直接回复该原因并拦截指令 |
 | `isAdditionalCommand(content)` | `boolean` | `false` | 扩展 `QQMessage.isCommand()` 的识别范围（不影响实际触发，无前缀触发仍需配置 `prefixless-aliases`） |
