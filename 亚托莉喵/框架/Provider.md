@@ -1,6 +1,6 @@
 # Provider
 
-[文档目录](../%E4%BB%8B%E7%BB%8D.md) · 包 `top.yzljc.atricore` · [源码](https://github.com/Atri-DevTeam/AtriBot/blob/66bf02cb0e67c92af7ce3c337711dd2e0c855efc/atri-core/src/main/java/top/yzljc/atricore/AtriProvider.java)
+[文档目录](../%E4%BB%8B%E7%BB%8D.md) · 包 `top.yzljc.atricore` · [源码](https://github.com/yz-ljc/atri-core/blob/3571a55fa6b14ae5d5a406a3dbce1a84685081da/src/main/java/top/yzljc/atricore/AtriProvider.java)
 
 `AtriProvider` 是整个框架的启动入口和服务总管。你的项目继承它，用它启动平台、拿内置服务，并按需重写扩展点来接入自己的账号权限和日志系统。
 
@@ -121,7 +121,7 @@ public final class ServiceProvider extends AtriProvider {
 
 ### LogRecorder（日志、统计与链路追踪）
 
-用于接收框架发出的请求、事件、发送记录、告警和指令耗时报告。默认全部空实现，详见 [LogRecorder 源码](https://github.com/Atri-DevTeam/AtriBot/blob/66bf02cb0e67c92af7ce3c337711dd2e0c855efc/atri-core/src/main/java/top/yzljc/atricore/core/LogRecorder.java)。
+用于接收框架发出的请求、事件、发送记录、告警和指令耗时报告。默认全部空实现，详见 [LogRecorder 源码](https://github.com/yz-ljc/atri-core/blob/3571a55fa6b14ae5d5a406a3dbce1a84685081da/src/main/java/top/yzljc/atricore/core/LogRecorder.java)。
 
 | 方法 | 用途 |
 | --- | --- |
